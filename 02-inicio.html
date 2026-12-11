@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inicio – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Dra. Demo Uno · Médico · <a style="color:#fff" href="01-login.html">Salir</a></div></header>
+<nav><a href="02-inicio.html" class="act">Inicio</a><a href="03-pacientes.html" class="">Pacientes</a><a href="04-expediente.html" class="">Expediente</a><a href="05-reservar-cita.html" class="">Reservar cita</a><a href="07-mis-citas.html" class="">Mis citas</a><a href="08-catalogo.html" class="">Catálogo</a><a href="09-notificaciones.html" class="">Notificaciones</a><a href="10-factura.html" class="">Facturación</a><a href="index.html" style="margin-left:auto">Índice del prototipo</a></nav>
+<main><h1>Buenos días, Dra. Demo Uno</h1><p class="sub">Resumen de hoy · Sede Central</p>
+<div class="grid g4"><div class="card kpi">8<small>Citas de hoy</small></div><div class="card kpi">3<small>Pendientes de atender</small></div><div class="card kpi">2<small>Citas canceladas</small></div><div class="card kpi">5<small>Expedientes consultados</small></div></div>
+<div class="card"><h2>Próximas citas</h2><table><tr><th>Hora</th><th>Paciente</th><th>Motivo</th><th>Estado</th><th></th></tr>
+<tr><td>08:00</td><td>Paciente Demo A</td><td>Control general</td><td><span class="tag t-ok">CONFIRMADA</span></td><td><a class="btn sm" href="04-expediente.html">Abrir expediente</a></td></tr>
+<tr><td>09:00</td><td>Paciente Demo B</td><td>Dolor de cabeza</td><td><span class="tag t-i">PROGRAMADA</span></td><td><a class="btn sm" href="04-expediente.html">Abrir expediente</a></td></tr>
+<tr><td>10:30</td><td>Paciente Demo C</td><td>Seguimiento</td><td><span class="tag t-e">CANCELADA</span></td><td></td></tr></table></div>
+<div class="alert a-i">El contenido del menú depende del rol: médico, personal administrativo o paciente.</div>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): <code>CitaController</code> → <code>CitaFacade.consultarAgenda()</code> → <code>CitaDAO</code> → Azure SQL. El menú se filtra con <code>AutorizacionService</code> según el rol.</div></main></body></html>

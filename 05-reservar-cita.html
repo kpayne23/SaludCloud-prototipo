@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reservar cita – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Paciente Demo A · Paciente · <a style="color:#fff" href="01-login.html">Salir</a></div></header>
+<nav><a href="02-inicio.html" class="">Inicio</a><a href="03-pacientes.html" class="">Pacientes</a><a href="04-expediente.html" class="">Expediente</a><a href="05-reservar-cita.html" class="act">Reservar cita</a><a href="07-mis-citas.html" class="">Mis citas</a><a href="08-catalogo.html" class="">Catálogo</a><a href="09-notificaciones.html" class="">Notificaciones</a><a href="10-factura.html" class="">Facturación</a><a href="index.html" style="margin-left:auto">Índice del prototipo</a></nav>
+<main><h1>Reservar una cita</h1><p class="sub">Elija especialidad, médico y horario</p>
+<div class="steps"><div class="on">1. Especialidad y médico</div><div class="on">2. Fecha y horario</div><div>3. Confirmación</div></div>
+<div class="grid g2"><div class="card"><h2>Especialidad y médico</h2><label>Especialidad</label><select><option>Medicina General</option><option>Cardiología</option><option>Pediatría</option></select>
+<label>Médico</label><select><option>Médico Demo Uno</option></select><label>Sede</label><select><option>Sede Central</option><option>Sede Norte</option></select>
+<label>Motivo de la consulta</label><textarea rows="2" placeholder="Describa brevemente"></textarea></div>
+<div class="card"><h2>Fecha y horario</h2><label>Fecha</label><input type="date" value="2026-12-14"><label>Horarios disponibles</label>
+<div><span class="slot off">08:00</span><span class="slot" onclick="sel(this)">08:30</span><span class="slot" onclick="sel(this)">09:00</span><span class="slot off">09:30</span><span class="slot" onclick="sel(this)">10:00</span><span class="slot" onclick="sel(this)">10:30</span></div>
+<p style="font-size:13px;color:#667684">Los horarios tachados ya fueron reservados.</p>
+<a class="btn" href="06-comprobante.html">Confirmar cita</a></div></div>
+<script>function sel(e){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));e.classList.add('sel')}</script>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): <code>CitaController</code> → <code>CitaFacade.solicitarCita()</code> → <code>CitaDAO.existeCitaActiva</code> + inserción transaccional → Azure SQL (índice único contra doble reserva, RNF-01). Los horarios salen de <code>HorarioDAO.listarDisponibles</code>.</div></main></body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expediente clínico – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Dra. Demo Uno · Médico · <a style="color:#fff" href="01-login.html">Salir</a></div></header>
+<nav><a href="02-inicio.html" class="">Inicio</a><a href="03-pacientes.html" class="">Pacientes</a><a href="04-expediente.html" class="act">Expediente</a><a href="05-reservar-cita.html" class="">Reservar cita</a><a href="07-mis-citas.html" class="">Mis citas</a><a href="08-catalogo.html" class="">Catálogo</a><a href="09-notificaciones.html" class="">Notificaciones</a><a href="10-factura.html" class="">Facturación</a><a href="index.html" style="margin-left:auto">Índice del prototipo</a></nav>
+<main><h1>Expediente de Paciente Demo A</h1><p class="sub">Cédula 1-1111-1111 · Expediente abierto el 05/01/2026</p>
+<div class="alert a-w">Este acceso queda registrado en la bitácora de auditoría.</div>
+<div class="card"><h2>Registros médicos</h2>
+<div class="hist"><b>12/10/2026 · Control general</b> <span class="tag t-i">v2 · vigente</span> <span class="tag t-ok">Cerrado</span><br>Diagnóstico: hipertensión controlada. Tratamiento: continuar medicación.<br><a href="#" onclick="document.getElementById('v1').style.display='block';return false">Ver versión anterior (v1)</a></div>
+<div class="hist old" id="v1" style="display:none"><b>12/10/2026 · Control general</b> <span class="tag t-w">v1 · reemplazada</span><br>Diagnóstico: hipertensión. Tratamiento: iniciar medicación.</div>
+<div class="hist"><b>03/06/2026 · Dolor lumbar</b> <span class="tag t-ok">Cerrado</span><br>Diagnóstico: lumbalgia mecánica. Tratamiento: reposo relativo y analgésico.</div>
+<p><button class="btn">Nuevo registro</button> <button class="btn sec">Crear nueva versión</button></p>
+<p style="font-size:13px;color:#667684">Un registro cerrado no se modifica: cualquier corrección crea una nueva versión.</p></div>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): <code>PacienteController</code> → <code>PacienteFacade.consultarExpediente()</code> → <code>AutorizacionService</code> → <code>ExpedienteDAO</code> / <code>RegistroMedicoDAO</code> → Azure SQL; <code>BitacoraAccesoDAO.registrar()</code>. El trigger de la base impide editar registros cerrados.</div></main></body></html>

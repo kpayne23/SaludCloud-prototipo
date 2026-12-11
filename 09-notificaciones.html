@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notificaciones – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Personal administrativo Demo · <a style="color:#fff" href="01-login.html">Salir</a></div></header>
+<nav><a href="02-inicio.html" class="">Inicio</a><a href="03-pacientes.html" class="">Pacientes</a><a href="04-expediente.html" class="">Expediente</a><a href="05-reservar-cita.html" class="">Reservar cita</a><a href="07-mis-citas.html" class="">Mis citas</a><a href="08-catalogo.html" class="">Catálogo</a><a href="09-notificaciones.html" class="act">Notificaciones</a><a href="10-factura.html" class="">Facturación</a><a href="index.html" style="margin-left:auto">Índice del prototipo</a></nav>
+<main><h1>Notificaciones</h1><p class="sub">Confirmaciones, recordatorios y cancelaciones enviados</p>
+<div class="card"><table><tr><th>Tipo</th><th>Canal</th><th>Destinatario</th><th>Programada</th><th>Estado</th></tr>
+<tr><td>CONFIRMACION</td><td>CORREO</td><td>paciente.a@ejemplo.com</td><td>09/12 09:12</td><td><span class="tag t-ok">ENVIADA</span></td></tr>
+<tr><td>RECORDATORIO</td><td>CORREO</td><td>paciente.a@ejemplo.com</td><td>13/12 08:00</td><td><span class="tag t-w">PENDIENTE</span></td></tr>
+<tr><td>CANCELACION</td><td>CORREO</td><td>paciente.c@ejemplo.com</td><td>08/12 15:40</td><td><span class="tag t-ok">ENVIADA</span></td></tr>
+<tr><td>RECORDATORIO</td><td>MENSAJERIA</td><td>8888-0000</td><td>08/12 07:00</td><td><span class="tag t-e">FALLIDA</span></td></tr></table>
+<p style="margin-top:12px"><button class="btn sec">Reintentar fallidas</button></p></div>
+<div class="alert a-i">Un proceso programado revisa periódicamente las notificaciones pendientes y las envía.</div>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): <code>NotificacionFacade</code> → <code>NotificacionDAO.listarPendientes / actualizarEstado; <code>NotificacionFacade.procesarCola()</code></code>; envío con Azure Communication Services desde el WebJob de App Service (ver CU-03 en el Sprint 8).</div></main></body></html>

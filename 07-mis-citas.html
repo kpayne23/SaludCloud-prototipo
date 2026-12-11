@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mis citas – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Paciente Demo A · Paciente · <a style="color:#fff" href="01-login.html">Salir</a></div></header>
+<nav><a href="02-inicio.html" class="">Inicio</a><a href="03-pacientes.html" class="">Pacientes</a><a href="04-expediente.html" class="">Expediente</a><a href="05-reservar-cita.html" class="">Reservar cita</a><a href="07-mis-citas.html" class="act">Mis citas</a><a href="08-catalogo.html" class="">Catálogo</a><a href="09-notificaciones.html" class="">Notificaciones</a><a href="10-factura.html" class="">Facturación</a><a href="index.html" style="margin-left:auto">Índice del prototipo</a></nav>
+<main><h1>Mis citas</h1><p class="sub">Próximas y anteriores</p>
+<div class="card"><table id="t"><tr><th>Fecha</th><th>Médico</th><th>Sede</th><th>Estado</th><th></th></tr>
+<tr><td>14/12/2026 08:30</td><td>Médico Demo Uno</td><td>Sede Central</td><td><span class="tag t-i" id="e1">PROGRAMADA</span></td><td><button class="btn sm dng" id="b1" onclick="canc()">Cancelar</button></td></tr>
+<tr><td>20/12/2026 10:00</td><td>Médico Demo Dos</td><td>Sede Norte</td><td><span class="tag t-ok">CONFIRMADA</span></td><td><button class="btn sm dng">Cancelar</button></td></tr>
+<tr><td>12/10/2026 09:00</td><td>Médico Demo Uno</td><td>Sede Central</td><td><span class="tag t-w">COMPLETADA</span></td><td></td></tr></table>
+<p id="m" style="display:none;margin-top:12px" class="alert a-i">Cita cancelada. El horario quedó disponible y se envió un correo de aviso.</p></div>
+<script>function canc(){if(confirm('¿Desea cancelar esta cita?')){var e=document.getElementById('e1');e.textContent='CANCELADA';e.className='tag t-e';document.getElementById('b1').style.display='none';document.getElementById('m').style.display='block'}}</script>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): <code>CitaController</code> → <code>CitaFacade.cancelarCita()</code> → <code>CitaDAO (estado CANCELADA)</code>; el horario se libera porque el índice único solo considera citas no canceladas. Aviso por <code>NotificacionFacade</code>.</div></main></body></html>

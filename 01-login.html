@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inicio de sesión – SaludCloud</title><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="logo">Salud<span>Cloud</span></div><div class="user">Prototipo académico </div></header>
+
+<main><div class="login card center"><div class="logo" style="font-size:24px;color:#1f3a5f;font-weight:bold">Salud<span style="color:#0f8b8d">Cloud</span></div><p class="sub">Hospital Metropolitano</p>
+<a class="btn" style="display:block;margin-bottom:10px" href="02-inicio.html">Iniciar sesión con Microsoft</a><p style="font-size:13px;color:#667684">La autenticación (con verificación en dos pasos) la realiza Microsoft Entra ID; SaludCloud nunca guarda contraseñas.</p>
+<p style="font-size:12px;color:#667684">Prototipo con datos ficticios</p></div>
+<div class="arq"><b>Arquitectura de esta pantalla</b> (Vista de Escenarios / Procesos): Navegador → <code>Microsoft Entra ID</code> (OpenID Connect, MFA) → token con idEntra → <code>App Service</code>. La contraseña no pasa por la aplicación (RNF-03).</div></main></body></html>
